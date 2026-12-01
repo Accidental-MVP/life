@@ -1,0 +1,20 @@
+title: life.git
+description: a version-controlled existence.
+timezone: America/Toronto
+markdown: kramdown
+future: true
+permalink: /:year/:month/:day/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: entry
+exclude:
+  - README.md
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols:
+    hellip: "..."
+    mdash: "---"
+    ndash: "--"

@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<section class="hero"><div class="eyebrow"><span class="dot"></span> main / ongoing</div><h1>life<span>.git</span></h1><p class="tagline">a version-controlled existence.</p><p class="muted">written for nobody in particular.</p></section>
+{% assign total_words = 0 %}{% for post in site.posts %}{% assign words = post.content | strip_html | number_of_words %}{% assign total_words = total_words | plus: words %}{% endfor %}
+<section class="stats" aria-label="Archive statistics"><div><strong>{{ site.posts.size }}</strong><small>entries</small></div><div><strong>{{ total_words }}</strong><small>words</small></div><div><strong>∞</strong><small>unfinished</small></div></section>
+<section class="archive"><div class="archive-heading"><h2>archive</h2>{% if site.posts.size > 0 %}<button type="button" id="random">random entry ↗</button>{% endif %}</div>
+{% assign month = '' %}{% for post in site.posts %}{% assign current_month = post.date | date: '%B %Y' %}{% if current_month != month %}<h3>{{ current_month }}</h3>{% assign month = current_month %}{% endif %}
+<a class="entry-row" href="{{ post.url | relative_url }}" data-entry><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d' }}</time><div><strong>{% if forloop.rindex < 10 %}00{% elsif forloop.rindex < 100 %}0{% endif %}{{ forloop.rindex }}</strong><p>{{ post.content | strip_html | normalize_whitespace | truncatewords: 19 | escape }}</p></div><span class="arrow">↗</span></a>
+{% endfor %}</section>
+<script>const random=document.getElementById('random');if(random){random.addEventListener('click',()=>{const links=document.querySelectorAll('[data-entry]');if(links.length)location.href=links[Math.floor(Math.random()*links.length)].href;});}</script>

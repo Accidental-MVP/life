@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article>
+<a class="back" href="{{ '/' | relative_url }}">← all entries</a>
+<header class="entry-heading"><div class="eyebrow">journal / {{ page.date | date: '%Y.%m.%d' }}</div><h1>{{ page.date | date: '%B %-d, %Y' }}</h1><p class="muted">{{ content | strip_html | number_of_words }} words</p></header>
+<div class="prose">{{ content }}</div>
+</article>
+<nav class="entry-nav" aria-label="Other entries">{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.date | date: '%b %-d, %Y' }}</a>{% else %}<span></span>{% endif %}{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.date | date: '%b %-d, %Y' }} →</a>{% endif %}</nav>
